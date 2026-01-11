@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA STORE | Official Site</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* --- 1. RESET & CORE STYLE --- */
+        :root {
+            --primary: #000000;
+            --secondary: #666666;
+            --bg: #ffffff;
+            --gray: #f5f5f5;
+            --accent: #ff3b30;
+            --radius: 8px;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Helvetica Neue', Arial, sans-serif; }
+        body { color: var(--primary); overflow-x: hidden; padding-top: 80px; }
+        a { text-decoration: none; color: inherit; cursor: pointer; }
+        li { list-style: none; }
+        img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        button { cursor: pointer; border: none; outline: none; transition: 0.3s; }
+
+        /* --- 2. HEADER CAO CẤP --- */
+        header {
+            position: fixed; top: 0; width: 100%; height: 80px;
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 5%; z-index: 1000; border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .logo { font-size: 28px; font-weight: 900; letter-spacing: -1px; }
+        .nav-links { display: flex; gap: 40px; }
+        .nav-item { font-weight: 600; font-size: 15px; text-transform: uppercase; position: relative; }
+        .nav-item::after { content:''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background: black; transition: 0.3s; }
+        .nav-item:hover::after { width: 100%; }
+        
+        .header-icons { display: flex; gap: 25px; font-size: 20px; }
+        .cart-box { position: relative; }
+        .cart-count { 
+            position: absolute; top: -8px; right: -8px; 
+            background: var(--accent); color: white; 
+            font-size: 10px; width: 18px; height: 18px; 
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;
+        }
+
+        /* --- 3. HERO SLIDER (BANNER) --- */
+        .hero { height: 600px; position: relative; overflow: hidden; display: flex; align-items: center; background: #f0f0f0; }
+        .hero-text { 
+            position: absolute; left: 10%; z-index: 2; max-width: 500px; 
+            opacity: 0; animation: fadeUp 1s forwards 0.5s; 
+        }
+        .hero h2 { font-size: 16px; letter-spacing: 2px; margin-bottom: 10px; color: var(--secondary); }
+        .hero h1 { font-size: 4rem; line-height: 1.1; margin-bottom: 30px; font-weight: 800; }
+        .btn-black { 
+            padding: 15px 40px; background: black; color: white; 
+            font-weight: bold; border-radius: 4px; display: inline-block; 
+        }
+        .btn-black:hover { background: #333; transform: translateY(-3px); }
+        .hero img { position: absolute; right: 0; width: 60%; height: 100%; object-fit: cover; }
+
+        /* --- 4. SERVICES (CAM KẾT) --- */
+        .services { display: flex; justify-content: space-between; padding: 60px 10%; background: #fafafa; }
+        .service-item { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .service-item i { font-size: 30px; margin-bottom: 10px; color: #333; }
+        .service-item h4 { font-size: 14px; font-weight: 700; text-transform: uppercase; }
+        .service-item p { font-size: 13px; color: var(--secondary); }
+
+        /* --- 5. PRODUCT GRID --- */
+        .section-container { padding: 80px 5%; }
+        .section-title { font-size: 2rem; margin-bottom: 40px; text-align: center; font-weight: 800; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 30px; }
+        .card { cursor: pointer; transition: 0.3s; }
+        .card:hover { transform: translateY(-10px); }
+        .card-img { height: 350px; overflow: hidden; position: relative; background: #eee; border-radius: 4px; }
+        .card-img img { transition: 0.5s; }
+        .card:hover .card-img img { transform: scale(1.1); }
+        .add-to-cart {
+            position: absolute; bottom: 15px; right: 15px; width: 40px; height: 40px;
+            background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); opacity: 0; transform: translateY(10px); transition: 0.3s;
+        }
+        .card:hover .add-to-cart { opacity: 1; transform: translateY(0); }
+        
+        .card-info { padding-top: 15px; }
+        .card-title { font-size: 15px; margin-bottom: 5px; font-weight: 600; }
+        .card-price { color: var(--secondary); font-size: 14px; }
+
+        /* --- 6. NEWSLETTER --- */
+        .newsletter { background: #111; color: white; padding: 80px 5%; text-align: center; }
+        .newsletter h2 { font-size: 2rem; margin-bottom: 20px; }
+        .email-box { display: flex; justify-content: center; gap: 10px; max-width: 500px; margin: 0 auto; }
+        .email-box input { flex: 1; padding: 15px; outline: none; border: none; }
+        .email-box button { padding: 15px 30px; background: white; color: black; font-weight: bold; }
+
+        /* --- 7. FOOTER --- */
+        footer { background: #f8f8f8; padding: 80px 5% 40px; color: #333; }
+        .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin-bottom: 60px; }
+        .footer-col h3 { font-size: 16px; margin-bottom: 20px; font-weight: 800; }
+        .footer-col a { display: block; margin-bottom: 12px; font-size: 14px; color: #666; transition: 0.3s; }
+        .footer-col a:hover { color: black; padding-left: 5px; }
+        .copyright { text-align: center; border-top: 1px solid #ddd; padding-top: 30px; font-size: 13px; color: #888; }
+
+        /* --- 8. PAGE: DETAIL (Ẩn mặc định) --- */
+        #product-detail-page { display: none; padding: 50px 5%; animation: fadeIn 0.5s; }
+        .detail-container { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; max-width: 1200px; margin: 0 auto; }
+        .detail-text h1 { font-size: 2.5rem; margin-bottom: 20px; }
+        .detail-price { font-size: 1.8rem; font-weight: 600; color: var(--secondary); margin-bottom: 30px; display: block; }
+        .detail-desc { line-height: 1.8; color: #555; margin-bottom: 40px; }
+        .size-btn { width: 50px; height: 50px; border: 1px solid #ddd; background: white; margin-right: 10px; }
+        .size-btn.active { border: 1px solid black; background: black; color: white; }
+        .btn-full { width: 100%; padding: 20px; background: black; color: white; font-weight: bold; margin-top: 30px; letter-spacing: 1px; }
+
+        /* --- UTILS --- */
+        .hidden { display: none !important; }
+        .active-page { display: block !important; }
+        @keyframes fadeUp { from{ opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from{ opacity: 0; } to { opacity: 1; } }
+
+        /* Mobile */
+        @media(max-width: 768px) {
+            .hero img { display: none; }
+            .hero-text { position: relative; left: 0; padding: 20px; text-align: center; width: 100%; }
+            .services, .footer-grid, .detail-container { flex-direction: column; grid-template-columns: 1fr; gap: 30px; }
+            .nav-links { display: none; } /* Tạm ẩn menu mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" onclick="goHome()" style="cursor: pointer;">HD.</div>
+        <ul class="nav-links">
+            <li class="nav-item" onclick="filterCategory('all')">Trang chủ</li>
+            <li class="nav-item" onclick="filterCategory('Nam')">Nam</li>
+            <li class="nav-item" onclick="filterCategory('Nu')">Nữ</li>
+            <li class="nav-item" onclick="filterCategory('Phukien')">Phụ kiện</li>
+            <li class="nav-item" onclick="filterCategory('Sale')" style="color: var(--accent);">Sale</li>
+        </ul>
+        <div class="header-icons">
+            <i class="fas fa-search"></i>
+            <i class="far fa-heart"></i>
+            <div class="cart-box" onclick="alert('Giỏ hàng chưa có sản phẩm!')">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-page">
+        <section class="hero" id="hero-banner">
+            <div class="hero-text">
+                <h2>BỘ SƯU TẬP MỚI 2025</h2>
+                <h1>Tối Giản.<br>Tinh Tế.</h1>
+                <p style="margin-bottom: 30px; color: #666;">Phong cách thời trang bền vững dành cho thế hệ mới.</p>
+                <button class="btn-black" onclick="filterCategory('all')">MUA NGAY</button>
+            </div>
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1470&auto=format&fit=crop" alt="Model">
+        </section>
+
+        <section class="services">
+            <div class="service-item">
+                <i class="fas fa-shipping-fast"></i>
+                <h4>Miễn phí vận chuyển</h4>
+                <p>Đơn hàng trên 500k</p>
+            </div>
+            <div class="service-item">
+                <i class="fas fa-undo"></i>
+                <h4>Đổi trả 30 ngày</h4>
+                <p>Nếu có lỗi nhà sản xuất</p>
+            </div>
+            <div class="service-item">
+                <i class="fas fa-headset"></i>
+                <h4>Hỗ trợ 24/7</h4>
+                <p>Hotline: 1900 6969</p>
+            </div>
+            <div class="service-item">
+                <i class="fas fa-shield-alt"></i>
+                <h4>Thanh toán an toàn</h4>
+                <p>Bảo mật 100%</p>
+            </div>
+        </section>
+
+        <section class="section-container">
+            <h2 class="section-title" id="page-title">Hàng Mới Về</h2>
+            <div class="grid" id="product-list">
+                </div>
+        </section>
+
+        <section class="newsletter">
+            <h2>Đăng ký nhận tin</h2>
+            <p style="margin-bottom: 20px; color: #888;">Nhận ngay mã giảm giá 10% cho đơn hàng đầu tiên</p>
+            <div class="email-box">
+                <input type="email" placeholder="Nhập email của bạn...">
+                <button>GỬI</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="product-detail-page">
+        <div style="margin-bottom: 20px; cursor: pointer; color: #666;" onclick="goHome()">
+            <i class="fas fa-arrow-left"></i> Quay lại mua sắm
+        </div>
+        <div class="detail-container">
+            <div class="detail-img">
+                <img id="dt-img" src="" alt="" style="border-radius: 8px;">
+            </div>
+            <div class="detail-text">
+                <h1 id="dt-name">Ten San Pham</h1>
+                <span id="dt-price" class="detail-price">000.000d</span>
+                <p id="dt-desc" class="detail-desc">Mo ta san pham...</p>
+                
+                <div style="margin-bottom: 20px;">
+                    <b style="display: block; margin-bottom: 10px;">Chọn kích cỡ:</b>
+                    <button class="size-btn">S</button>
+                    <button class="size-btn active">M</button>
+                    <button class="size-btn">L</button>
+                    <button class="size-btn">XL</button>
+                </div>
+
+                <button class="btn-full" onclick="addToCart()">THÊM VÀO GIỎ HÀNG</button>
+                
+                <div style="margin-top: 30px; font-size: 13px; color: #666;">
+                    <p><i class="fas fa-check-circle"></i> Hàng chính hãng 100%</p>
+                    <p style="margin-top: 10px;"><i class="fas fa-truck"></i> Giao hàng toàn quốc 2-4 ngày</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>AURA STORE.</h3>
+                <p style="font-size: 14px; line-height: 1.6;">Thương hiệu thời trang Việt Nam hướng tới sự tối giản và chất lượng bền vững.</p>
+            </div>
+            <div class="footer-col">
+                <h3>MUA SẮM</h3>
+                <a>Thời trang Nam</a>
+                <a>Thời trang Nữ</a>
+                <a>Phụ kiện</a>
+                <a>Sale Off</a>
+            </div>
+            <div class="footer-col">
+                <h3>CHÍNH SÁCH</h3>
+                <a>Chính sách đổi trả</a>
+                <a>Bảo mật thông tin</a>
+                <a>Kiểm tra đơn hàng</a>
+            </div>
+            <div class="footer-col">
+                <h3>LIÊN HỆ</h3>
+                <a><i class="fas fa-map-marker-alt"></i> thanh tung thanh mien hai duong</a>
+                <a><i class="fas fa-phone"></i> 0981328315</a>
+                <a><i class="fas fa-envelope"></i> cskh@huudung.vn</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 HD Store. All rights reserved. Designed by Huu Dung.
+        </div>
+    </footer>
+
+    <script>
+        // 1. DATA (Kho hàng ảo)
+        const products = [
+            { id: 1, name: "Essential Tee White", cat: "Nam", price: 450000, img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=800", desc: "Áo thun trắng cơ bản, chất cotton 100% dày dặn." },
+            { id: 2, name: "Bomber Jacket Olive", cat: "Nam", price: 1250000, img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=800", desc: "Áo khoác Bomber phong cách quân đội, chống nước." },
+            { id: 3, name: "Korean Blazer Beige", cat: "Nu", price: 980000, img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=800", desc: "Blazer dáng rộng Hàn Quốc, màu be thanh lịch." },
+            { id: 4, name: "Floral Summer Dress", cat: "Nu", price: 790000, img: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=800", desc: "Váy hoa nhí mùa hè, chất liệu lụa mát mẻ." },
+            { id: 5, name: "Leather Tote Bag", cat: "Phukien", price: 1500000, img: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?q=80&w=800", desc: "Túi Tote da thật, đựng vừa laptop 15 inch." },
+            { id: 6, name: "Retro Sunglasses", cat: "Phukien", price: 350000, img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?q=80&w=800", desc: "Kính mát gọng vuông Vintage, chống tia UV." },
+            { id: 7, name: "Grey Hoodie Basic", cat: "Sale", price: 550000, img: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=800", desc: "Hoodie nỉ bông màu xám, form rộng unisex." },
+            { id: 8, name: "Denim Jacket Ltd", cat: "Sale", price: 1890000, img: "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?q=80&w=800", desc: "Áo khoác Jeans phiên bản giới hạn, wash màu thủ công." },
+        ];
+
+        // 2. DISPLAY PRODUCTS (Hiển thị sản phẩm)
+        const productList = document.getElementById('product-list');
+        const pageTitle = document.getElementById('page-title');
+        const heroBanner = document.getElementById('hero-banner');
+
+        function renderProducts(filter = 'all') {
+            productList.innerHTML = ''; // Xóa cũ
+            
+            const filtered = filter === 'all' 
+                ? products 
+                : products.filter(p => p.cat === filter);
+
+            if(filtered.length === 0) {
+                productList.innerHTML = '<p style="text-align:center; width:100%;">Không tìm thấy sản phẩm nào.</p>';
+                return;
+            }
+
+            filtered.forEach(product => {
+                const html = `
+                    <div class="card" onclick="showDetail(${product.id})">
+                        <div class="card-img">
+                            <img src="${product.img}" alt="${product.name}">
+                            <div class="add-to-cart" onclick="addToCart(event)"><i class="fas fa-plus"></i></div>
+                        </div>
+                        <div class="card-info">
+                            <h3 class="card-title">${product.name}</h3>
+                            <span class="card-price">${product.price.toLocaleString()}₫</span>
+                        </div>
+                    </div>
+                `;
+                productList.innerHTML += html;
+            });
+        }
+
+        // 3. NAVIGATION LOGIC (Chuyển trang không load lại)
+        function filterCategory(category) {
+            // Hiển thị trang chính, ẩn trang chi tiết
+            document.getElementById('main-page').style.display = 'block';
+            document.getElementById('product-detail-page').style.display = 'none';
+            window.scrollTo(0,0); // Cuộn lên đầu
+
+            if (category === 'all') {
+                pageTitle.innerText = "Hàng Mới Về";
+                heroBanner.style.display = 'flex'; // Hiện banner ở trang chủ
+                renderProducts('all');
+            } else {
+                // Đổi tên tiêu đề (Ví dụ: Nam -> Thời Trang Nam)
+                const mapName = { 'Nam': 'Thời Trang Nam', 'Nu': 'Thời Trang Nữ', 'Phukien': 'Phụ Kiện', 'Sale': 'Đang Giảm Giá' };
+                pageTitle.innerText = mapName[category];
+                heroBanner.style.display = 'none'; // Ẩn banner ở trang con
+                renderProducts(category);
+            }
+        }
+
+        // 4. SHOW DETAIL (Xem chi tiết)
+        function showDetail(id) {
+            const product = products.find(p => p.id === id);
+            if(!product) return;
+
+            // Ẩn trang chính, hiện trang chi tiết
+            document.getElementById('main-page').style.display = 'none';
+            const detailPage = document.getElementById('product-detail-page');
+            detailPage.style.display = 'block';
+            window.scrollTo(0,0);
+
+            // Điền dữ liệu
+            document.getElementById('dt-img').src = product.img;
+            document.getElementById('dt-name').innerText = product.name;
+            document.getElementById('dt-price').innerText = product.price.toLocaleString() + '₫';
+            document.getElementById('dt-desc').innerText = product.desc;
+        }
+
+        // 5. GO HOME (Quay lại)
+        function goHome() {
+            filterCategory('all');
+        }
+
+        // 6. CART LOGIC
+        let cartCount = 0;
+        function addToCart(e) {
+            if(e) e.stopPropagation(); // Chặn click xuyên qua (khi bấm nút cộng ở trang chủ)
+            cartCount++;
+            document.querySelector('.cart-count').innerText = cartCount;
+            
+            // Hiệu ứng rung giỏ hàng
+            const icon = document.querySelector('.cart-box i');
+            icon.style.color = '#ff3b30';
+            setTimeout(() => icon.style.color = 'inherit', 300);
+            
+            alert("Đã thêm sản phẩm vào giỏ hàng!");
+        }
+
+        // Mặc định chạy trang chủ
+        renderProducts('all');
+
+    </script>
+</body>
+</html>
